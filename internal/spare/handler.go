@@ -154,7 +154,7 @@ func GetLowStockSparesHandler(c *gin.Context) {
 }
 
 func CreatePurchaseRequestHandler(c *gin.Context) {
-	var req CreatePurchaseRequest
+	var req CreatePurchaseReq
 	if err := c.ShouldBindJSON(&req); err != nil {
 		common.BadRequest(c, "参数错误: "+err.Error())
 		return
@@ -170,7 +170,7 @@ func CreatePurchaseRequestHandler(c *gin.Context) {
 
 func ApprovePurchaseRequestHandler(c *gin.Context) {
 	id := c.Param("id")
-	var req ApprovePurchaseRequest
+	var req ApprovePurchaseReq
 	if err := c.ShouldBindJSON(&req); err != nil {
 		common.BadRequest(c, "参数错误: "+err.Error())
 		return
@@ -217,7 +217,7 @@ func AutoGeneratePurchaseRequestsHandler(c *gin.Context) {
 		if qty <= 0 {
 			qty = spare.SafetyStock
 		}
-		req := &CreatePurchaseRequest{
+		req := &CreatePurchaseReq{
 			SpareID:   spare.ID,
 			Quantity:  qty,
 			Applicant: "系统自动",

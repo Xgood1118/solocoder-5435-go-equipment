@@ -105,14 +105,14 @@ type StockOutRequest struct {
 	Remark   string `json:"remark"`
 }
 
-type CreatePurchaseRequest struct {
-	SpareID string `json:"spareId" binding:"required"`
-	Quantity int    `json:"quantity" binding:"required,min=1"`
+type CreatePurchaseReq struct {
+	SpareID   string `json:"spareId" binding:"required"`
+	Quantity  int    `json:"quantity" binding:"required,min=1"`
 	Applicant string `json:"applicant" binding:"required"`
 	Reason    string `json:"reason"`
 }
 
-type ApprovePurchaseRequest struct {
+type ApprovePurchaseReq struct {
 	Approver        string `json:"approver" binding:"required"`
 	ApprovalOpinion string `json:"approvalOpinion"`
 	Approved        bool   `json:"approved"`

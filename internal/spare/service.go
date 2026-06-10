@@ -335,7 +335,7 @@ func GetLowStockSpares() []*SparePart {
 	return list
 }
 
-func CreatePurchaseRequest(req *CreatePurchaseRequest) (*PurchaseRequest, bool) {
+func CreatePurchaseRequest(req *CreatePurchaseReq) (*PurchaseRequest, bool) {
 	spare, ok := GetSpare(req.SpareID)
 	if !ok {
 		return nil, false
@@ -359,7 +359,7 @@ func CreatePurchaseRequest(req *CreatePurchaseRequest) (*PurchaseRequest, bool) 
 	return pr, true
 }
 
-func ApprovePurchaseRequest(id string, req *ApprovePurchaseRequest) (*PurchaseRequest, bool) {
+func ApprovePurchaseRequest(id string, req *ApprovePurchaseReq) (*PurchaseRequest, bool) {
 	val, ok := store.PurchaseRequests.Load(id)
 	if !ok {
 		return nil, false
