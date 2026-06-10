@@ -1,0 +1,1 @@
+设备台账后端 go build 编译都过不了，备件采购相关包里有两处命名冲突——同一名字既被当 struct 又被当函数，handler 那边把 struct 直接当函数调，类型完全不匹配。整套服务根本起不来，go build 直接报 redeclared。检查修复一下。
